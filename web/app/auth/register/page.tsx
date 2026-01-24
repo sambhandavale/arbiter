@@ -67,7 +67,7 @@ const RegisterPage = () => {
       });
 
       if (response.ok) {
-        router.push('/dashboard'); // Success!
+        router.push('/arbiter'); // Success!
       } else {
         const data = await response.json();
         setError(data.detail || "Backend sync failed.");

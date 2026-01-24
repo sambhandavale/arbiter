@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   History, CloudLightning, Truck, Search, Scale, 
   ShieldAlert, ArrowRight, Zap, Database, Globe,
-  ExternalLink, AlertCircle, CheckCircle2, RefreshCw
+  AlertCircle, CheckCircle2, RefreshCw, BarChart3
 } from 'lucide-react';
 
-// --- Types & Configuration ---
+// --- Types & Data ---
 type Agent = { id: string; name: string; icon: React.ReactNode; angle: number; color: string; };
 
 const agents: Agent[] = [
@@ -19,6 +19,17 @@ const agents: Agent[] = [
   { id: 'conf', name: 'Arbiter', icon: <Scale size={24}/>, angle: 288, color: '#CCFF00' },
 ];
 
+const suppliers = [
+  { name: "Maersk", cat: "Logistics" },
+  { name: "DHL", cat: "Logistics" },
+  { name: "Bosch", cat: "Manufacturing" },
+  { name: "Siemens", cat: "Automation" },
+  { name: "Intel", cat: "Semiconductors" },
+  { name: "Samsung", cat: "Electronics" },
+  { name: "TSMC", cat: "Foundry" },
+  { name: "ArcelorMittal", cat: "Raw Materials" }
+];
+
 const debateScript = [
   { agentId: 'hist', text: "Baseline reliability is 92%. I see no reason for delay based on past performance.", source: "Historical fulfillment logs 2023-2025" },
   { agentId: 'met', text: "OBJECTION! Satellite data confirms a storm surge forming on Route A. Expect a 72-hour standstill.", source: "NOAA Live Marine Telemetry" },
@@ -26,6 +37,129 @@ const debateScript = [
   { agentId: 'log', text: "And Port of Ningbo congestion increased by 15%. 14 days is mathematically impossible.", source: "Global Port Congestion Index" },
   { agentId: 'conf', text: "Consensus reached. Risk-adjusted confidence: 64.2%. Deploy Plan B.", source: "ARBITER Reasoning Engine" }
 ];
+
+
+const SupplierTicker = ({ reverse = false }: { reverse?: boolean }) => {
+  // Triple the list for a truly seamless infinite scroll
+  const duplicatedSuppliers = [...suppliers, ...suppliers, ...suppliers];
+
+  return (
+    <div className="flex flex-col gap-4 py-4 h-full">
+      <motion.div
+        initial={{ y: reverse ? "-50%" : "0%" }}
+        animate={{ y: reverse ? "0%" : "-50%" }}
+        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+        className="flex flex-col gap-4"
+      >
+        {duplicatedSuppliers.map((s, idx) => (
+          <div 
+            key={idx}
+            className="w-36 bg-white border-2 border-black p-4 rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-col items-start"
+          >
+            <span className="text-[10px] font-black uppercase leading-none mb-1">{s.name}</span>
+            <span className="text-[7px] font-bold text-gray-400 uppercase tracking-widest">{s.cat}</span>
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
+function AgentSeat({ agent, arrived, isSpeaker, speechText }: any) {
+  const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 160 : 220;
+  const x = Math.cos((agent.angle - 90) * (Math.PI / 180)) * radius;
+  const y = Math.sin((agent.angle - 90) * (Math.PI / 180)) * radius;
+
+  const isTopAgent = agent.angle < 60 || agent.angle > 300;
+
+  return (
+    <motion.div 
+      className="absolute flex flex-col items-center" 
+      animate={{ 
+        x, y, 
+        opacity: arrived ? 1 : 0, 
+        scale: arrived ? (isSpeaker ? 1.1 : 1) : 0,
+      }} 
+      transition={{ type: 'spring', stiffness: 120, damping: 15 }}
+    >
+      {/* Visual Tracer Line to Center (only when speaking) */}
+      <AnimatePresence>
+        {isSpeaker && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 0.2, height: radius - 40 }}
+            exit={{ opacity: 0 }}
+            className="absolute bottom-full w-[2px] bg-black origin-bottom pointer-events-none"
+            style={{ transform: `rotate(180deg)` }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Agent Avatar */}
+      <div className={`relative w-16 h-16 md:w-20 md:h-20 rounded-full border-4 flex items-center justify-center transition-all duration-500 z-50
+        ${isSpeaker 
+          ? 'bg-black text-[#CCFF00] border-black shadow-[0_0_30px_rgba(204,255,0,0.3)]' 
+          : 'bg-white border-black/10 text-gray-300'}`}>
+        
+        <div className={isSpeaker ? "animate-pulse" : ""}>
+          {agent.icon}
+        </div>
+      </div>
+
+      <span className={`mt-3 text-[10px] font-black uppercase tracking-[0.2em] transition-colors duration-500 ${isSpeaker ? 'text-black' : 'text-gray-400'}`}>
+        {agent.name}
+      </span>
+
+      {/* Speech Bubble */}
+      <AnimatePresence>
+        {isSpeaker && speechText && (
+          <motion.div 
+            initial={{ opacity: 0, y: isTopAgent ? -10 : 10, scale: 0.95 }} 
+            animate={{ opacity: 1, y: isTopAgent ? 120 : -140, scale: 1 }} 
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="absolute w-64 bg-white border-2 border-black p-5 rounded-[24px] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] z-[300]"
+          >
+             <div className="flex justify-between items-center mb-2">
+                <div className="text-[8px] font-black uppercase text-white bg-black px-2 py-0.5 rounded tracking-widest flex items-center gap-1">
+                  <Zap size={8} fill="currentColor" /> Transmission
+                </div>
+                <div className="flex gap-1">
+                   <div className="w-1 h-1 bg-black rounded-full animate-bounce" />
+                   <div className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.2s]" />
+                   <div className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.4s]" />
+                </div>
+             </div>
+             
+             <p className="text-xs md:text-sm font-bold italic leading-snug text-black">
+               "<TypewriterText text={speechText} />"
+             </p>
+
+             <div className={`absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-black rotate-45 
+               ${isTopAgent ? '-top-[9px] border-t-2 border-l-2' : '-bottom-[9px] border-b-2 border-r-2'}`} 
+             />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+const TypewriterText = ({ text }: { text: string }) => {
+  return (
+    <motion.span>
+      {text.split("").map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.01, delay: i * 0.02 }}
+        >
+          {char}
+        </motion.span>
+      ))}
+    </motion.span>
+  );
+};
 
 export default function AdversarialArena() {
   const [phase, setPhase] = useState<'prompt' | 'entry' | 'debate' | 'report'>('prompt');
@@ -37,7 +171,7 @@ export default function AdversarialArena() {
     if (!prompt.trim()) return;
     setPhase('entry');
     
-    // Animate agent entries one by one
+    // Animate agent entries
     agents.forEach((agent, i) => {
       setTimeout(() => {
         setArrivedAgents(prev => [...prev, agent.id]);
@@ -45,7 +179,7 @@ export default function AdversarialArena() {
       }, i * 400);
     });
 
-    // Handle the debate sequence and eventual transition to report
+    // Handle debate flow
     setTimeout(() => {
       let step = 0;
       const interval = setInterval(() => {
@@ -62,11 +196,39 @@ export default function AdversarialArena() {
 
   return (
     <div className="min-h-screen GoogleSans bg-[#FDFDFD] text-black font-sans overflow-x-hidden flex items-center justify-center p-4 selection:bg-[#CCFF00]">
+      
+      {/* SIDE TICKERS - Fixed Position */}
+      <AnimatePresence>
+        {phase === 'prompt' && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -100 }}
+              className="fixed left-8 top-0 bottom-0 w-40 hidden xl:block pointer-events-none z-0"
+            >
+              <div className="absolute inset-0 bg-gradient-to-b from-[#FDFDFD] via-transparent to-[#FDFDFD] z-10" />
+              <SupplierTicker />
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 100 }}
+              className="fixed right-8 top-0 bottom-0 w-40 hidden xl:block pointer-events-none z-0"
+            >
+              <div className="absolute inset-0 bg-gradient-to-b from-[#FDFDFD] via-transparent to-[#FDFDFD] z-10" />
+              <SupplierTicker reverse />
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       <AnimatePresence mode="wait">
         
-        {/* PHASE 1: MINIMALIST INTAKE */}
+        {/* PHASE 1: INTAKE */}
         {phase === 'prompt' && (
-          <motion.div key="prompt" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, y: -100 }} className="w-full max-w-2xl text-center">
+          <motion.div key="prompt" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, y: -100 }} className="w-full max-w-2xl text-center z-20">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-black text-[#CCFF00] rounded-full text-[10px] font-black uppercase tracking-widest mb-6">
                 <Zap size={10} fill="currentColor" /> System Online
@@ -75,7 +237,8 @@ export default function AdversarialArena() {
                 Challenge The <br /><span className="text-gray-300">Commitment.</span>
               </h1>
             </div>
-            <div className="relative bg-white border-2 border-black rounded-[32px] p-2 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] flex items-center">
+
+            <div className="relative bg-white border-2 border-black rounded-[32px] p-2 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] flex items-center mb-10">
               <textarea 
                 className="flex-1 bg-transparent px-6 py-4 text-xl font-bold focus:outline-none resize-none h-20 placeholder:text-gray-200"
                 placeholder="Supplier A says they will deliver..."
@@ -86,6 +249,7 @@ export default function AdversarialArena() {
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
+
             <div className="mt-12 flex justify-center gap-12 text-gray-300">
                <div className="flex flex-col items-center gap-1"><Database size={20}/><span className="text-[8px] font-black uppercase tracking-widest">Grounding</span></div>
                <div className="flex flex-col items-center gap-1"><Globe size={20}/><span className="text-[8px] font-black uppercase tracking-widest">Global Telemetry</span></div>
@@ -94,9 +258,9 @@ export default function AdversarialArena() {
           </motion.div>
         )}
 
-        {/* PHASE 2: ARENA (Round Table) */}
+        {/* PHASE 2: ARENA */}
         {(phase === 'entry' || phase === 'debate') && (
-          <motion.div key="arena" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.1 }} className="relative w-full max-w-5xl h-screen flex items-center justify-center pt-20">
+          <motion.div key="arena" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.1 }} className="relative w-full max-w-5xl h-screen flex items-center justify-center">
             <motion.div className="relative w-full aspect-square max-w-[450px] md:max-w-[550px] bg-white border-4 border-black rounded-full shadow-[20px_20px_0px_0px_rgba(0,0,0,0.05)] flex items-center justify-center">
               <div className="absolute inset-4 border-2 border-dashed border-gray-100 rounded-full" />
               <div className="text-center p-4 max-w-[200px] z-10">
@@ -116,7 +280,7 @@ export default function AdversarialArena() {
           </motion.div>
         )}
 
-        {/* PHASE 3: THE REPORT */}
+        {/* PHASE 3: REPORT */}
         {phase === 'report' && (
           <motion.div key="report" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-5xl py-20 px-2">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 border-b-2 border-black pb-8">
@@ -162,43 +326,5 @@ export default function AdversarialArena() {
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-// --- Dynamic Agent Component with Clipping Protection ---
-function AgentSeat({ agent, arrived, isSpeaker, speechText }: any) {
-  const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 160 : 220;
-  const x = Math.cos((agent.angle - 90) * (Math.PI / 180)) * radius;
-  const y = Math.sin((agent.angle - 90) * (Math.PI / 180)) * radius;
-
-  // Clipping protection: Detect if agent is in the top arc (approx 300deg to 60deg)
-  const isTopAgent = agent.angle < 60 || agent.angle > 300;
-
-  return (
-    <motion.div className="absolute flex flex-col items-center" animate={{ x, y, opacity: arrived ? 1 : 0, scale: arrived ? 1 : 0 }} transition={{ type: 'spring', stiffness: 120 }}>
-      <div className={`w-16 h-16 md:w-20 md:h-20 rounded-full border-4 flex items-center justify-center transition-all duration-500
-        ${isSpeaker ? 'bg-black text-white border-black scale-125 shadow-2xl' : 'bg-white border-gray-100 text-gray-200'}`}>
-        {agent.icon}
-      </div>
-      <span className={`mt-3 text-[9px] font-black uppercase tracking-widest ${isSpeaker ? 'text-black' : 'text-gray-300'}`}>{agent.name}</span>
-
-      <AnimatePresence>
-        {isSpeaker && speechText && (
-          <motion.div 
-            initial={{ opacity: 0, y: isTopAgent ? -20 : 20, scale: 0.5 }} 
-            animate={{ opacity: 1, y: isTopAgent ? 110 : -130, scale: 1 }} 
-            exit={{ opacity: 0, scale: 0.5 }}
-            className="absolute w-56 md:w-64 bg-white border-2 border-black p-4 rounded-3xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] z-[300]"
-          >
-             <div className="text-[9px] font-black uppercase text-[#CCFF00] bg-black inline-block px-2 py-0.5 rounded-md mb-2 tracking-widest">Live Alert</div>
-             <p className="text-xs md:text-sm font-bold italic leading-snug text-black">"{speechText}"</p>
-             {/* Dynamic Tail positioning */}
-             <div className={`absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-black rotate-45 
-               ${isTopAgent ? '-top-2 border-t-2 border-l-2' : '-bottom-2 border-b-2 border-r-2'}`} 
-             />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
   );
 }

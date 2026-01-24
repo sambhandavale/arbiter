@@ -50,7 +50,7 @@ const LoginPage = () => {
 
       if (response.ok) {
         // Redirect to your terminal/dashboard
-        router.push('/dashboard'); 
+        router.push('/arbiter'); 
       } else {
         const data = await response.json();
         setError(data.detail || "Failed to initialize backend session.");
