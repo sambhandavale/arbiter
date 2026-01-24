@@ -82,8 +82,6 @@ const RegisterPage = () => {
   return (
     <div className="min-h-screen GoogleSans bg-[#F8F9FA] text-[#1A1A1A] flex items-center justify-center p-0 md:p-6 font-sans selection:bg-[#CCFF00] selection:text-black">
       <div className="w-full max-w-[1200px] h-full md:h-[800px] bg-white md:border md:border-gray-200 md:rounded-[40px] flex flex-col md:flex-row overflow-hidden shadow-xl relative">
-        
-        {/* Left Side: Form */}
         <div className="w-full md:w-[45%] p-8 md:p-12 flex flex-col justify-center relative overflow-hidden bg-white">
           <div className="absolute inset-0 opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000000 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}></div>
           
@@ -192,50 +190,55 @@ const RegisterPage = () => {
           </div>
         </div>
 
-        {/* Right side System Preview */}
         <div className="hidden md:flex w-[55%] bg-gradient-to-br from-[#F0F2F5] to-white relative items-center justify-center p-12 overflow-hidden border-l border-gray-100">
-          <div className="absolute top-1/4 -right-20 w-80 h-80 bg-[#CCFF00] opacity-[0.2] blur-[100px] rounded-full"></div>
-          <div className="absolute bottom-0 -left-20 w-80 h-80 bg-blue-400 opacity-[0.1] blur-[100px] rounded-full"></div>
+        {/* Ambient Glows */}
+        <div className="absolute top-1/4 -right-20 w-80 h-80 bg-[#CCFF00] opacity-[0.2] blur-[100px] rounded-full"></div>
+        <div className="absolute bottom-0 -left-20 w-80 h-80 bg-blue-400 opacity-[0.1] blur-[100px] rounded-full"></div>
 
-          <div className="relative w-full h-full flex flex-col items-center justify-center">
+        <div className="relative w-full h-full flex flex-col items-center justify-center">
+            {/* Visual Header */}
             <div className="absolute top-0 left-0">
-              <h3 className="text-3xl font-black tracking-tighter uppercase leading-none mb-2 text-black">
+            <h3 className="text-3xl font-black tracking-tighter uppercase leading-none mb-2 text-black">
                 Live Adversarial <br />
                 <span className="text-gray-300">Environment</span>
-              </h3>
-              <p className="text-[10px] font-black uppercase tracking-widest text-black bg-[#CCFF00] inline-block px-2 py-0.5 rounded">Status: Agents Active & Debating</p>
+            </h3>
+            <p className="text-[10px] font-black uppercase tracking-widest text-black bg-[#CCFF00] inline-block px-2 py-0.5 rounded">Status: Agents Active & Debating</p>
             </div>
 
+            {/* Static Round Table Preview */}
             <div className="relative w-full max-w-[400px] aspect-square flex items-center justify-center">
-              <div className="absolute inset-0 border border-gray-200 rounded-full animate-[spin_20s_linear_infinite]"></div>
-              <div className="absolute inset-8 border border-gray-300 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-              
-              <div className="w-24 h-24 bg-white border border-gray-200 rounded-full flex flex-col items-center justify-center shadow-xl z-20">
+            <div className="absolute inset-0 border border-gray-200 rounded-full animate-[spin_20s_linear_infinite]"></div>
+            <div className="absolute inset-8 border border-gray-300 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+            
+            {/* Center verdict node */}
+            <div className="w-24 h-24 bg-white border border-gray-200 rounded-full flex flex-col items-center justify-center shadow-xl z-20">
                 <div className="flex gap-1 mb-1">
-                  <span className="w-1 h-1 bg-black rounded-full animate-bounce"></span>
-                  <span className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                  <span className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                <span className="w-1 h-1 bg-black rounded-full animate-bounce"></span>
+                <span className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                <span className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.4s]"></span>
                 </div>
                 <span className="text-[8px] font-black uppercase text-gray-400 tracking-widest">Debating</span>
-              </div>
-
-              <OrbitalNode icon={<History />} label="Historian" angle={0} active={false} />
-              <OrbitalNode icon={<CloudLightning />} label="Weather" angle={72} active={true} />
-              <OrbitalNode icon={<Truck />} label="Logistics" angle={144} active={false} />
-              <OrbitalNode icon={<Search />} label="Skeptic" angle={216} active={false} />
-              <OrbitalNode icon={<Scale />} label="Arbitrator" angle={288} active={false} />
             </div>
 
+            {/* Orbital Agents - Weather is now active (angle 72) */}
+            <OrbitalNode icon={<History />} label="Historian" angle={0} active={false} />
+            <OrbitalNode icon={<CloudLightning />} label="Weather" angle={72} active={true} />
+            <OrbitalNode icon={<Truck />} label="Logistics" angle={144} active={false} />
+            <OrbitalNode icon={<Search />} label="Skeptic" angle={216} active={false} />
+            <OrbitalNode icon={<Scale />} label="Arbitrator" angle={288} active={false} />
+            </div>
+
+            {/* Debate Transcript Snippet - Weather Agent Update */}
             <div className="absolute bottom-0 right-0 w-full max-w-[340px] bg-white border border-gray-200 p-5 rounded-3xl shadow-xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
-              <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3">
                 <div className="p-1.5 bg-black rounded-lg"><CloudLightning size={14} className="text-[#CCFF00]" /></div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-black">Weather Agent</span>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed italic">
-                "OBJECTION: Satellite data confirms a storm surge forming on Route A. Expect a 72-hour standstill for all vessels in the Ningbo sector."
-              </p>
             </div>
-          </div>
+            <p className="text-xs text-gray-600 leading-relaxed italic">
+                "OBJECTION: Satellite data confirms a storm surge forming on Route A. Expect a 72-hour standstill for all vessels in the Ningbo sector."
+            </p>
+            </div>
+        </div>
         </div>
       </div>
     </div>
