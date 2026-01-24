@@ -23,3 +23,16 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-250px * 7)); } /* Adjust based on logo width * half of total items */
+}
+
+.animate-infinite-scroll {
+  animation: scroll 40s linear infinite;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
