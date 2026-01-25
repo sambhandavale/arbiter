@@ -35,7 +35,7 @@ const Home = () => {
 
             {/* The "What and Why" Summary */}
             <p className="max-w-3xl text-xl md:text-2xl text-gray-600 mb-10 leading-snug">
-              ARBITER is an Adversarial Agentic AI system that **stresses-tests supply chain claims** through structured disagreement. Unlike traditional systems that average data, 
+              ARBITER is an Adversarial Agentic AI system that stresses-tests supply chain claims through structured disagreement. Unlike traditional systems that average data, 
               we deploy specialized adversaries to challenge optimism and uncover the truth.
             </p>
 

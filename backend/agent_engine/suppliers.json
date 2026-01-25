@@ -1,0 +1,283 @@
+[
+  {
+    "commitment_id": "CMT-2026-MAE-001",
+    "created_at": "2026-01-20T08:30:00Z",
+    "user_id": "demo-user-001",
+    "company": "Global Manufacturing Corp",
+    "supplier": {
+      "name": "Maersk",
+      "supplier_id": "SUP-MAERSK-001",
+      "country": "Denmark",
+      "region": "Europe"
+    },
+    "promised_delivery_date": "2026-03-12",
+    "quantity": 180,
+    "unit": "TEU containers",
+    "product_type": "Automotive components",
+    "cost": 420000,
+    "currency": "USD",
+    "contract_penalty_terms": "2.5% per day after 3 days, cap 20%",
+    "logistics": {
+      "origin_port": "Shanghai Port",
+      "destination_port": "Mumbai Port",
+      "route": "Shanghai → Singapore → Colombo → Mumbai",
+      "shipping_method": "Container Ship",
+      "estimated_transit_days": 19,
+      "intermediate_stops": ["Singapore Port", "Colombo Port"]
+    },
+    "historical_performance": {
+      "total_past_orders": 30,
+      "on_time_deliveries": 18,
+      "on_time_rate": 0.60,
+      "average_delay_days": 4.8,
+      "last_delivery_date": "2025-12-28",
+      "last_delivery_status": "on-time"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-DHL-002",
+    "created_at": "2026-01-22T11:15:00Z",
+    "user_id": "demo-user-002",
+    "company": "ElectroParts India",
+    "supplier": {
+      "name": "DHL",
+      "supplier_id": "SUP-DHL-002",
+      "country": "Germany",
+      "region": "Europe"
+    },
+    "promised_delivery_date": "2026-02-15",
+    "quantity": 45,
+    "unit": "Pallets",
+    "product_type": "Consumer electronics accessories",
+    "cost": 98000,
+    "currency": "USD",
+    "contract_penalty_terms": "5% per day delay, max 30%",
+    "logistics": {
+      "origin_port": "Frankfurt Airport",
+      "destination_port": "Delhi IGI Airport",
+      "route": "Frankfurt → Dubai → Delhi",
+      "shipping_method": "Air Freight",
+      "estimated_transit_days": 6,
+      "intermediate_stops": ["Dubai Airport"]
+    },
+    "historical_performance": {
+      "total_past_orders": 40,
+      "on_time_deliveries": 32,
+      "on_time_rate": 0.80,
+      "average_delay_days": 1.6,
+      "last_delivery_date": "2026-01-05",
+      "last_delivery_status": "on-time"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-BOS-003",
+    "created_at": "2026-01-18T09:00:00Z",
+    "user_id": "demo-user-003",
+    "company": "AutoTech Systems",
+    "supplier": {
+      "name": "Bosch",
+      "supplier_id": "SUP-BOSCH-003",
+      "country": "Germany",
+      "region": "Europe"
+    },
+    "promised_delivery_date": "2026-04-05",
+    "quantity": 1200,
+    "unit": "Units",
+    "product_type": "Automotive sensors",
+    "cost": 310000,
+    "currency": "USD",
+    "contract_penalty_terms": "1.5% per week delay",
+    "logistics": {
+      "origin_port": "Hamburg Port",
+      "destination_port": "Chennai Port",
+      "route": "Hamburg → Suez → Chennai",
+      "shipping_method": "Sea Freight",
+      "estimated_transit_days": 26,
+      "intermediate_stops": ["Suez Canal"]
+    },
+    "historical_performance": {
+      "total_past_orders": 22,
+      "on_time_deliveries": 17,
+      "on_time_rate": 0.77,
+      "average_delay_days": 2.4,
+      "last_delivery_status": "on-time"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-SIE-004",
+    "created_at": "2026-01-19T10:10:00Z",
+    "user_id": "demo-user-004",
+    "company": "Smart Grid Solutions",
+    "supplier": {
+      "name": "Siemens",
+      "supplier_id": "SUP-SIEMENS-004",
+      "country": "Germany",
+      "region": "Europe"
+    },
+    "promised_delivery_date": "2026-03-28",
+    "quantity": 60,
+    "unit": "Control Units",
+    "product_type": "Industrial automation PLCs",
+    "cost": 540000,
+    "currency": "USD",
+    "contract_penalty_terms": "2% per week delay",
+    "logistics": {
+      "origin_port": "Rotterdam Port",
+      "destination_port": "Nhava Sheva Port",
+      "route": "Rotterdam → Jeddah → Mumbai",
+      "shipping_method": "Sea Freight",
+      "estimated_transit_days": 24,
+      "intermediate_stops": ["Jeddah Port"]
+    },
+    "historical_performance": {
+      "total_past_orders": 18,
+      "on_time_deliveries": 14,
+      "on_time_rate": 0.78,
+      "average_delay_days": 2.1,
+      "last_delivery_status": "on-time"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-INT-005",
+    "created_at": "2026-01-21T07:45:00Z",
+    "user_id": "demo-user-005",
+    "company": "Compute Systems Ltd",
+    "supplier": {
+      "name": "Intel",
+      "supplier_id": "SUP-INTEL-005",
+      "country": "USA",
+      "region": "North America"
+    },
+    "promised_delivery_date": "2026-02-20",
+    "quantity": 5000,
+    "unit": "Processors",
+    "product_type": "Server CPUs",
+    "cost": 1250000,
+    "currency": "USD",
+    "contract_penalty_terms": "No penalty, priority client",
+    "logistics": {
+      "origin_port": "Los Angeles Airport",
+      "destination_port": "Bangalore Airport",
+      "route": "Los Angeles → Singapore → Bangalore",
+      "shipping_method": "Air Freight",
+      "estimated_transit_days": 7,
+      "intermediate_stops": ["Singapore Airport"]
+    },
+    "historical_performance": {
+      "total_past_orders": 35,
+      "on_time_deliveries": 30,
+      "on_time_rate": 0.86,
+      "average_delay_days": 1.2,
+      "last_delivery_status": "on-time"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-SAM-006",
+    "created_at": "2026-01-23T12:00:00Z",
+    "user_id": "demo-user-006",
+    "company": "Mobile Devices Co",
+    "supplier": {
+      "name": "Samsung",
+      "supplier_id": "SUP-SAMSUNG-006",
+      "country": "South Korea",
+      "region": "Asia"
+    },
+    "promised_delivery_date": "2026-03-05",
+    "quantity": 8000,
+    "unit": "Displays",
+    "product_type": "OLED panels",
+    "cost": 960000,
+    "currency": "USD",
+    "contract_penalty_terms": "3% per week delay",
+    "logistics": {
+      "origin_port": "Busan Port",
+      "destination_port": "Chennai Port",
+      "route": "Busan → Singapore → Chennai",
+      "shipping_method": "Sea Freight",
+      "estimated_transit_days": 17,
+      "intermediate_stops": ["Singapore Port"]
+    },
+    "historical_performance": {
+      "total_past_orders": 28,
+      "on_time_deliveries": 21,
+      "on_time_rate": 0.75,
+      "average_delay_days": 3.2,
+      "last_delivery_status": "delayed"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-TSM-007",
+    "created_at": "2026-01-24T09:40:00Z",
+    "user_id": "demo-user-007",
+    "company": "AI Hardware Labs",
+    "supplier": {
+      "name": "TSMC",
+      "supplier_id": "SUP-TSMC-007",
+      "country": "Taiwan",
+      "region": "Asia"
+    },
+    "promised_delivery_date": "2026-04-15",
+    "quantity": 12000,
+    "unit": "Chips",
+    "product_type": "5nm AI accelerators",
+    "cost": 2200000,
+    "currency": "USD",
+    "contract_penalty_terms": "Strict NDA, no public penalties",
+    "logistics": {
+      "origin_port": "Kaohsiung Port",
+      "destination_port": "San Jose Airport",
+      "route": "Kaohsiung → Tokyo → San Jose",
+      "shipping_method": "Secure Air Freight",
+      "estimated_transit_days": 5,
+      "intermediate_stops": ["Tokyo Airport"]
+    },
+    "historical_performance": {
+      "total_past_orders": 16,
+      "on_time_deliveries": 14,
+      "on_time_rate": 0.88,
+      "average_delay_days": 0.9,
+      "last_delivery_status": "on-time"
+    }
+  },
+
+  {
+    "commitment_id": "CMT-2026-ARC-008",
+    "created_at": "2026-01-17T06:20:00Z",
+    "user_id": "demo-user-008",
+    "company": "InfraBuild Ltd",
+    "supplier": {
+      "name": "ArcelorMittal",
+      "supplier_id": "SUP-ARCELOR-008",
+      "country": "Luxembourg",
+      "region": "Europe"
+    },
+    "promised_delivery_date": "2026-05-01",
+    "quantity": 12000,
+    "unit": "Metric Tons",
+    "product_type": "Structural steel",
+    "cost": 780000,
+    "currency": "USD",
+    "contract_penalty_terms": "1% per week delay",
+    "logistics": {
+      "origin_port": "Antwerp Port",
+      "destination_port": "Mundra Port",
+      "route": "Antwerp → Suez → Mundra",
+      "shipping_method": "Bulk Carrier",
+      "estimated_transit_days": 32,
+      "intermediate_stops": ["Suez Canal"]
+    },
+    "historical_performance": {
+      "total_past_orders": 20,
+      "on_time_deliveries": 12,
+      "on_time_rate": 0.60,
+      "average_delay_days": 6.4,
+      "last_delivery_status": "delayed"
+    }
+  }
+]
