@@ -46,6 +46,8 @@ ARBITER utilizes a **Sequential Multi-Agent Pipeline**. Every query is pressure-
 
 ---
 
+<img width="1321" height="818" alt="Screenshot 2026-01-25 081914" src="https://github.com/user-attachments/assets/12ed8b86-8ea6-4d46-88df-0856e51194e8" />
+
 ## 💻 5. Tech Stack
 
 * **Backend**: Python 3.11+, FastAPI, Google ADK.
