@@ -113,10 +113,3 @@ The ARBITER architecture is designed for massive horizontal scaling:
 * **HealthTech Risk**: Using adversarial logic to cross-examine diagnostic data vs. pharmaceutical supply availability.
 * **Operational Stress Profiling**: Implementing a feedback loop that "rewards" agents whose skepticism most accurately predicted a real-world delay.
 
----
-
-## 🤝 8. Acknowledgments
-
-* Built for the **Build and Grow AI Hackathon 2.0**.
-* Special thanks to the **Google ADK Team** for providing the framework for complex agentic orchestration.
-* Logistics data logic inspired by the **Global Port Congestion Index**.
