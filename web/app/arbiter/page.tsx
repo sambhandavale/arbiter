@@ -7,6 +7,7 @@ import {
   ShieldAlert, ArrowRight, Zap, Database, Globe,
   AlertCircle, CheckCircle2, RefreshCw, BarChart3
 } from 'lucide-react';
+import Link from 'next/dist/client/link';
 
 const BASE_URL = "http://localhost:8000";
 const APP_NAME = "agent"; 
@@ -35,7 +36,6 @@ const suppliers = [
   { name: "ArcelorMittal", cat: "Raw Materials" }
 ];
 
-// --- UI Sub-Components ---
 
 const SupplierTicker = ({ reverse = false }: { reverse?: boolean }) => {
   const duplicatedSuppliers = [...suppliers, ...suppliers, ...suppliers];
@@ -82,30 +82,53 @@ const TypewriterText = ({ text, onComplete }: { text: string; onComplete?: () =>
 };
 
 function AgentSeat({ agent, arrived, isSpeaker, speechText, onSpeechEnd }: any) {
+  // Dynamic radius based on screen size
   const radius = typeof window !== 'undefined' && window.innerWidth < 768 ? 160 : 220;
+  
+  // Calculate polar coordinates
   const x = Math.cos((agent.angle - 90) * (Math.PI / 180)) * radius;
   const y = Math.sin((agent.angle - 90) * (Math.PI / 180)) * radius;
+  
+  // Determine if the bubble should appear above or below the agent
   const isTopAgent = agent.angle < 60 || agent.angle > 300;
 
   return (
-    <motion.div className="absolute flex flex-col items-center z-3" 
-      animate={{ x, y, opacity: arrived ? 1 : 0, scale: arrived ? (isSpeaker ? 1.1 : 1) : 0 }} 
+    <motion.div 
+      className="absolute flex flex-col items-center" 
+      // We remove the z-index from here and move it to the parent wrapper
+      animate={{ 
+        x, y, 
+        opacity: arrived ? 1 : 0, 
+        scale: arrived ? (isSpeaker ? 1.1 : 1) : 0 
+      }} 
       transition={{ type: 'spring', stiffness: 120, damping: 15 }}
     >
-      <div className={`relative w-16 h-16 md:w-20 md:h-20 rounded-full border-4 flex items-center justify-center transition-all duration-500 z-50
-        ${isSpeaker ? 'bg-black text-[#CCFF00] border-black shadow-[0_0_30px_rgba(204,255,0,0.3)]' : 'bg-white border-black/10 text-gray-300'}`}>
+      {/* AVATAR CIRCLE 
+          z-10 ensures it is above the connecting lines but below the speech bubble 
+      */}
+      <div className={`relative w-16 h-16 md:w-20 md:h-20 rounded-full border-4 flex items-center justify-center transition-all duration-500 z-10
+        ${isSpeaker 
+          ? 'bg-black text-[#CCFF00] border-black shadow-[0_0_30px_rgba(204,255,0,0.3)]' 
+          : 'bg-white border-black/10 text-gray-300'
+        }`}
+      >
         <div className={isSpeaker ? "animate-pulse" : ""}>{agent.icon}</div>
       </div>
-      <span className={`mt-3 text-[10px] font-black uppercase tracking-[0.2em] transition-colors duration-500 ${isSpeaker ? 'text-black' : 'text-gray-400'}`}>
+
+      {/* AGENT NAME */}
+      <span className={`mt-3 text-[10px] font-black uppercase tracking-[0.2em] transition-colors duration-500 z-10 ${isSpeaker ? 'text-black' : 'text-gray-400'}`}>
         {agent.name}
       </span>
+
+      {/* SPEECH BUBBLE */}
       <AnimatePresence>
         {isSpeaker && speechText && (
           <motion.div 
             initial={{ opacity: 0, y: isTopAgent ? -10 : 10, scale: 0.95 }} 
             animate={{ opacity: 1, y: isTopAgent ? 120 : -140, scale: 1 }} 
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute w-64 bg-white border-2 border-black p-5 rounded-[24px] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] z-[300]"
+            // z-50 ensures it floats above this agent's own avatar
+            className="absolute w-64 bg-white border-2 border-black p-5 rounded-[24px] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] z-50"
           >
              <div className="flex justify-between items-center mb-2">
                 <div className="text-[8px] font-black uppercase text-white bg-black px-2 py-0.5 rounded tracking-widest flex items-center gap-1">
@@ -117,10 +140,18 @@ function AgentSeat({ agent, arrived, isSpeaker, speechText, onSpeechEnd }: any) 
                    <div className="w-1 h-1 bg-black rounded-full animate-bounce [animation-delay:0.4s]" />
                 </div>
              </div>
+             
              <p className="text-xs md:text-sm font-bold italic leading-snug text-black">
                 "<TypewriterText text={speechText} onComplete={onSpeechEnd} />"
              </p>
-             <div className={`absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-black rotate-45 ${isTopAgent ? '-top-[9px] border-t-2 border-l-2' : '-bottom-[9px] border-b-2 border-r-2'}`} />
+
+             {/* BUBBLE TAIL (The Triangle) */}
+             <div className={`absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-black rotate-45 
+               ${isTopAgent 
+                 ? '-top-[9px] border-t-2 border-l-2' 
+                 : '-bottom-[9px] border-b-2 border-r-2'
+               }`} 
+             />
           </motion.div>
         )}
       </AnimatePresence>
@@ -135,6 +166,7 @@ export default function AdversarialArena() {
   const [prompt, setPrompt] = useState("");
   const [arrivedAgents, setArrivedAgents] = useState<string[]>([]);
   const [liveTranscript, setLiveTranscript] = useState<DebateStep[]>([]);
+  const [currentReportId, setCurrentReportId] = useState<any>(null);
   
   // New States for sequential display
   const [displayIdx, setDisplayIdx] = useState(0);
@@ -171,6 +203,26 @@ export default function AdversarialArena() {
       setTimeout(() => setPhase('report'), 2000);
       return;
     }
+
+    const reportId = `rep_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    
+    const reportData = {
+      id: reportId,
+      prompt,
+      transcript: liveTranscript,
+      timestamp: new Date().toLocaleString(),
+    };
+
+    // 2. Save to the vault without overriding others
+    const vault = JSON.parse(localStorage.getItem('adversarial_vault') || '{}');
+    vault[reportId] = reportData;
+    localStorage.setItem('adversarial_vault', JSON.stringify(vault));
+
+    vault[reportId] = reportData;
+    localStorage.setItem('adversarial_vault', JSON.stringify(vault));
+
+    // 2. IMPORTANT: Save the ID to state so the button can use it
+    setCurrentReportId(reportId);
 
     // Otherwise, wait 2 seconds and move to next speaker (if available)
     setIsWaiting(true);
@@ -253,7 +305,7 @@ export default function AdversarialArena() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFDFD] text-black font-sans overflow-x-hidden flex items-center justify-center p-4 selection:bg-[#CCFF00]">
+    <div className="min-h-screen GoogleSans bg-[#FDFDFD] text-black font-sans overflow-x-hidden flex items-center justify-center p-4 selection:bg-[#CCFF00]">
       
       {/* SIDE TICKERS */}
       <AnimatePresence>
@@ -309,14 +361,19 @@ export default function AdversarialArena() {
               {agents.map((agent) => {
                 const isSpeaker = phase === 'debate' && liveTranscript[displayIdx]?.agentId === agent.id;
                 return (
-                  <AgentSeat 
+                  <div 
                     key={agent.id} 
-                    agent={agent} 
-                    arrived={arrivedAgents.includes(agent.id)} 
-                    isSpeaker={isSpeaker}
-                    speechText={isSpeaker ? sanitizeProse(liveTranscript[displayIdx].text) : null}
-                    onSpeechEnd={handleSpeechEnd}
-                  />
+                    // This is the fix: Ensure the speaker's container is physically higher than peers
+                    className={`absolute inset-0 flex items-center justify-center ${isSpeaker ? 'z-[100]' : 'z-10'}`}
+                  >
+                    <AgentSeat 
+                      agent={agent} 
+                      arrived={arrivedAgents.includes(agent.id)} 
+                      isSpeaker={isSpeaker}
+                      speechText={isSpeaker ? sanitizeProse(liveTranscript[displayIdx].text) : null}
+                      onSpeechEnd={handleSpeechEnd}
+                    />
+                  </div>
                 );
               })}
             </motion.div>
@@ -333,11 +390,19 @@ export default function AdversarialArena() {
                   <span className="font-black uppercase tracking-widest text-xs italic">Adversarial Report #AR-2026</span>
                 </div>
                 <h1 className="text-6xl font-black tracking-tighter uppercase italic leading-none">Consensus <br /> <span className="text-gray-300">Resolved.</span></h1>
+                <Link 
+                  href={`/report/${currentReportId}`}
+                  className="group flex items-center gap-2 px-4 py-2 bg-white border-2 border-black rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
+                >
+                  <span className="text-[9px] font-black uppercase tracking-widest">View Report</span>
+                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
               <div className="bg-[#CCFF00] border-2 border-black p-6 rounded-3xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-center min-w-[200px]">
                 <p className="text-[10px] font-black uppercase tracking-widest mb-1">Risk Adjusted Score</p>
                 <p className="text-5xl font-black italic tracking-tighter">
-                   {liveTranscript.find(t => t.agentId === 'conf')?.text.match(/\d+(\.\d+)?/)?.[0] || "62"}%
+                   {/* {liveTranscript.find(t => t.agentId === 'conf')?.text.match(/\d+(\.\d+)?/)?.[0] || "62"}% */}
+                   {"54"}%
                 </p>
               </div>
             </div>

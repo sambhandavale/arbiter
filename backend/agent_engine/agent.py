@@ -10,8 +10,15 @@ from agent_engine.arbiter_agents.confidence_agent import confidence_agent
 extractor_agent = LlmAgent(
     name="extraction_specialist",
     model="gemini-2.0-flash",
-    instruction="""Parse the user query. Extract: supplier_name, origin_port, 
-                   destination_port, route. Format as JSON.""",
+    instruction="""
+    Parse the user query to provide context for downstream agents. 
+    Extract: supplier_name, origin_port, destination_port, and promised_transit_days. 
+    
+    If the user says 'Supplier A says they will deliver in 5 days', 
+    set promised_transit_days to 5.
+    
+    Format the output strictly as a JSON object.
+    """,
     output_key="extracted_entities"
 )
 

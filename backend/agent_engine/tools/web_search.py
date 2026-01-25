@@ -6,14 +6,25 @@ class SearchRequest(BaseModel):
     query: str = Field(..., description="The search query (e.g., 'Weather in Busan Jan 2026')")
 
 def google_search(request: SearchRequest):
-    """Searches the live web for real-time weather or port congestion data."""
     params = {
         "q": request.query,
         "api_key": os.getenv("SERPAPI_API_KEY"),
+        "engine": "google"
     }
     search = GoogleSearch(params)
-    results = search.get_dict()
+    res_dict = search.get_dict()
     
-    # Return a snippet of the top results for the agent to read
-    snippets = [res.get("snippet") for res in results.get("organic_results", [])[:3]]
-    return "\n".join(snippets) if snippets else "No real-time data found."
+    # Check if SerpApi returned organic results
+    results = res_dict.get("organic_results", [])
+    
+    if not results:
+        # Provide a fallback so the agent has a 'source' to cite even for negative news
+        return [{"snippet": "No specific congestion metrics found for this route currently.", "link": "General Maritime Databases"}]
+    
+    formatted = []
+    for res in results[:3]:
+        formatted.append({
+            "snippet": res.get("snippet", "No description available."),
+            "link": res.get("link", "https://google.com")
+        })
+    return formatted

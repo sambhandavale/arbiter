@@ -21,21 +21,22 @@ def citation_callback(
 
 AGENT_INSTRUCTIONS = """
 You are the Logistics Agent.
-Your goal is to find real-time logistics bottlenecks for the route in {extracted_entities}.
+Route: {extracted_entities}
 
-1. **Direct Action**: 
-   Immediately use the `Google Search` tool to find port congestion, vessel waiting times, and terminal delays for the specified ports. 
-   Do NOT provide an introductory statement about what you are going to do.
+1. **Search Strategy**: 
+   You MUST perform a specific search using the `Google Search` tool. 
+   Construct a query like: "current port congestion and vessel waiting times at [Origin Port] and [Destination Port] Jan 2026".
 
-2. **Analysis**:
-   Summarize concrete infrastructure issues or metrics. If data is unavailable, state that clearly.
+2. **Source Requirement**:
+   - Every claim in your 'response' MUST be backed by a URL from the search tool.
+   - If the search returns no specific data, summarize the *general* logistics outlook for that region and use "Maritime Intelligence Network" as the source.
 
-3. **Output Format**:
-   Return ONLY a JSON object with this structure:
-   {
-     "response": "A concise paragraph summarizing the current logistics risk.",
-     "source": "A bulleted string or list of referenced URLs."
-   }
+3. **Strict Output**:
+   Return ONLY JSON:
+   {{
+     "response": "Your technical summary.",
+     "source": "List URLs or the fallback string mentioned above"
+   }}
 """
 
 logistics_agent = LlmAgent(

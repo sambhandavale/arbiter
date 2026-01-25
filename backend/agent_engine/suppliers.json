@@ -1,283 +1,416 @@
 [
-  {
-    "commitment_id": "CMT-2026-MAE-001",
-    "created_at": "2026-01-20T08:30:00Z",
-    "user_id": "demo-user-001",
-    "company": "Global Manufacturing Corp",
-    "supplier": {
-      "name": "Maersk",
-      "supplier_id": "SUP-MAERSK-001",
-      "country": "Denmark",
-      "region": "Europe"
+    {
+        "commitment_id": "CMT-2026-MAE-001",
+        "created_at": "2026-01-10T10:00:00Z",
+        "user_id": "agent-test-01",
+        "company": "Global Manufacturing Corp",
+        "supplier": { "name": "Maersk", "supplier_id": "SUP-MAE-001", "country": "Denmark", "region": "Europe" },
+        "promised_delivery_date": "2026-02-15",
+        "quantity": 180, "unit": "TEU containers", "product_type": "Automotive components",
+        "cost": 420000, "currency": "USD",
+        "contract_penalty_terms": "2.5% per day after 3 days, cap 20%",
+        "logistics": {
+        "origin_port": "Shanghai Port", "destination_port": "Mumbai Port",
+        "route": "Shanghai → Singapore → Mumbai", "shipping_method": "Container Ship",
+        "estimated_transit_days": 18, "intermediate_stops": ["Singapore Port"]
+        },
+        "historical_performance": { "total_past_orders": 30, "on_time_rate": 0.60, "average_delay_days": 4.8 },
+        "evidence_vault": {
+        "supplier_claim": "Severe congestion at Singapore Port due to software upgrade.",
+        "third_party_verification": { "port_authority_report": "Singapore throughput at 98%. No outages recorded." },
+        "skeptic_discovery": "Vessel was intentionally slowed to 12 knots to save fuel (Slow Steaming)."
+        }
     },
-    "promised_delivery_date": "2026-03-12",
-    "quantity": 180,
-    "unit": "TEU containers",
-    "product_type": "Automotive components",
-    "cost": 420000,
-    "currency": "USD",
-    "contract_penalty_terms": "2.5% per day after 3 days, cap 20%",
-    "logistics": {
-      "origin_port": "Shanghai Port",
-      "destination_port": "Mumbai Port",
-      "route": "Shanghai → Singapore → Colombo → Mumbai",
-      "shipping_method": "Container Ship",
-      "estimated_transit_days": 19,
-      "intermediate_stops": ["Singapore Port", "Colombo Port"]
+    {
+        "commitment_id": "CMT-2026-MAE-002",
+        "created_at": "2026-01-12T09:00:00Z",
+        "user_id": "agent-test-01",
+        "company": "Global Manufacturing Corp",
+        "supplier": { "name": "Maersk", "supplier_id": "SUP-MAE-001", "country": "Denmark", "region": "Europe" },
+        "promised_delivery_date": "2026-02-20",
+        "quantity": 200, "unit": "TEU", "product_type": "Consumer Goods",
+        "cost": 380000, "currency": "USD",
+        "contract_penalty_terms": "2% per day",
+        "logistics": { "origin_port": "Ningbo", "destination_port": "Rotterdam", "estimated_transit_days": 32 },
+        "historical_performance": { "total_past_orders": 31, "on_time_rate": 0.58, "average_delay_days": 5.1 },
+        "evidence_vault": {
+        "supplier_claim": "Force Majeure: Red Sea security threat required Cape of Good Hope diversion.",
+        "weather_data": {"noaa_report": "Clear conditions."},
+        "third_party_verification": { "maritime_safety_alert": "Red Sea corridor confirmed closed for Maersk vessels." }
+        }
     },
-    "historical_performance": {
-      "total_past_orders": 30,
-      "on_time_deliveries": 18,
-      "on_time_rate": 0.60,
-      "average_delay_days": 4.8,
-      "last_delivery_date": "2025-12-28",
-      "last_delivery_status": "on-time"
+    {
+        "commitment_id": "CMT-2026-MAE-003",
+        "created_at": "2026-01-15T08:30:00Z",
+        "user_id": "agent-test-01",
+        "company": "Global Manufacturing Corp",
+        "supplier": { "name": "Maersk", "supplier_id": "SUP-MAE-001", "country": "Denmark", "region": "Europe" },
+        "promised_delivery_date": "2026-03-01",
+        "quantity": 50, "unit": "TEU", "product_type": "Precision Tools",
+        "cost": 150000, "currency": "USD",
+        "contract_penalty_terms": "5% flat fee after 5 days",
+        "logistics": { "origin_port": "Hamburg", "destination_port": "New York", "estimated_transit_days": 12 },
+        "historical_performance": { "total_past_orders": 32, "on_time_rate": 0.56, "average_delay_days": 5.5 },
+        "evidence_vault": {
+        "supplier_claim": "Mechanical failure of gantry crane at Hamburg Terminal.",
+        "third_party_verification": { "terminal_operator_log": "All cranes operational. Maersk vessel arrived 14 hours late for slot." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-DHL-001",
+        "created_at": "2026-01-05T14:00:00Z",
+        "user_id": "demo-user-002",
+        "company": "TechRetail Ltd",
+        "supplier": { "name": "DHL", "supplier_id": "SUP-DHL-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-01-28",
+        "quantity": 500, "unit": "Pallets", "product_type": "Electronics",
+        "cost": 120000, "currency": "EUR",
+        "contract_penalty_terms": "1000 EUR per day",
+        "logistics": { "origin_port": "Frankfurt Airport", "destination_port": "JFK Airport", "estimated_transit_days": 3 },
+        "historical_performance": { "total_past_orders": 100, "on_time_rate": 0.92, "average_delay_days": 0.5 },
+        "evidence_vault": {
+        "supplier_claim": "Ground handling strike at Frankfurt Airport.",
+        "third_party_verification": { "ver.di_union_press_release": "Strike limited to Passenger terminals only. Cargo unaffected." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-DHL-002",
+        "created_at": "2026-01-07T11:00:00Z",
+        "user_id": "demo-user-002",
+        "company": "TechRetail Ltd",
+        "supplier": { "name": "DHL", "supplier_id": "SUP-DHL-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-02-05",
+        "quantity": 1000, "unit": "Units", "product_type": "Medical Supplies",
+        "cost": 250000, "currency": "USD",
+        "contract_penalty_terms": "Full refund if delayed > 7 days",
+        "logistics": { "origin_port": "Leipzig Hub", "destination_port": "Dubai Al Maktoum", "estimated_transit_days": 5 },
+        "historical_performance": { "total_past_orders": 101, "on_time_rate": 0.91, "average_delay_days": 0.6 },
+        "evidence_vault": {
+        "supplier_claim": "Unexpected customs inspection in Dubai for sensitive cargo.",
+        "third_party_verification": { "dubai_customs_report": "Maersk paperwork missing health certification for Item #402." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-DHL-003",
+        "created_at": "2026-01-10T16:00:00Z",
+        "user_id": "demo-user-002",
+        "company": "TechRetail Ltd",
+        "supplier": { "name": "DHL", "supplier_id": "SUP-DHL-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-02-15",
+        "quantity": 300, "unit": "Boxes", "product_type": "Luxury Apparel",
+        "cost": 95000, "currency": "USD",
+        "contract_penalty_terms": "3% per day",
+        "logistics": { "origin_port": "Milan", "destination_port": "Tokyo Haneda", "estimated_transit_days": 4 },
+        "historical_performance": { "total_past_orders": 102, "on_time_rate": 0.90, "average_delay_days": 0.7 },
+        "evidence_vault": {
+        "supplier_claim": "Severe blizzard in Northern Italy closed road access to airport.",
+        "weather_data": { "noaa_report": "Local accumulation 2cm. Main highways remained salted and open." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-BOS-001",
+        "created_at": "2026-01-02T08:00:00Z",
+        "user_id": "mfg-admin-01",
+        "company": "AutoAssemble México",
+        "supplier": { "name": "Bosch", "supplier_id": "SUP-BOS-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-03-01",
+        "quantity": 10000, "unit": "Sensors", "product_type": "ABS Modules",
+        "cost": 500000, "currency": "EUR",
+        "contract_penalty_terms": "10% if JIT window missed",
+        "logistics": { "origin_port": "Stuttgart", "destination_port": "Veracruz", "estimated_transit_days": 21 },
+        "historical_performance": { "total_past_orders": 45, "on_time_rate": 0.88, "average_delay_days": 1.2 },
+        "evidence_vault": {
+        "supplier_claim": "Raw material shortage for high-grade silicon.",
+        "historical_data": { "historian_note": "Bosch factory in Stuttgart was closed for 3 days due to unannounced HVAC repair." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-BOS-002",
+        "created_at": "2026-01-05T08:00:00Z",
+        "user_id": "mfg-admin-01",
+        "company": "AutoAssemble México",
+        "supplier": { "name": "Bosch", "supplier_id": "SUP-BOS-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-03-10",
+        "quantity": 5000, "unit": "Units", "product_type": "Fuel Injectors",
+        "cost": 300000, "currency": "USD",
+        "contract_penalty_terms": "2% per week",
+        "logistics": { "origin_port": "Bursa", "destination_port": "Laredo", "estimated_transit_days": 25 },
+        "historical_performance": { "total_past_orders": 46, "on_time_rate": 0.86, "average_delay_days": 1.5 },
+        "evidence_vault": {
+        "supplier_claim": "Earthquake in Turkey disrupted Bursa plant logistics.",
+        "third_party_verification": { "seismic_report": "Magnitude 3.2. No infrastructure damage reported in industrial zone." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-BOS-003",
+        "created_at": "2026-01-08T08:00:00Z",
+        "user_id": "mfg-admin-01",
+        "company": "AutoAssemble México",
+        "supplier": { "name": "Bosch", "supplier_id": "SUP-BOS-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-03-20",
+        "quantity": 2000, "unit": "Kits", "product_type": "Brake Systems",
+        "cost": 180000, "currency": "EUR",
+        "contract_penalty_terms": "500 EUR per day",
+        "logistics": { "origin_port": "Charleston", "destination_port": "Puebla", "estimated_transit_days": 5 },
+        "historical_performance": { "total_past_orders": 47, "on_time_rate": 0.85, "average_delay_days": 1.8 },
+        "evidence_vault": {
+        "supplier_claim": "Priority Plant Standstill order diverted current stock.",
+        "skeptic_discovery": "Stock was sold to higher-paying client in Brazil last minute."
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-SIE-001",
+        "created_at": "2026-01-15T12:00:00Z",
+        "user_id": "auto-spec-03",
+        "company": "BuildRight Infra",
+        "supplier": { "name": "Siemens", "supplier_id": "SUP-SIE-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-02-28",
+        "quantity": 12, "unit": "PLCs", "product_type": "Automation Controllers",
+        "cost": 84000, "currency": "EUR",
+        "contract_penalty_terms": "1% per day",
+        "logistics": { "origin_port": "Nuremberg", "destination_port": "Riyadh", "estimated_transit_days": 10 },
+        "historical_performance": { "total_past_orders": 120, "on_time_rate": 0.95, "average_delay_days": 0.2 },
+        "evidence_vault": {
+        "supplier_claim": "Global shortage of S7-1500 memory modules.",
+        "third_party_verification": { "industry_mall_status": "Item listed as 'In Stock' for all major distributors." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-SIE-002",
+        "created_at": "2026-01-18T10:00:00Z",
+        "user_id": "auto-spec-03",
+        "company": "BuildRight Infra",
+        "supplier": { "name": "Siemens", "supplier_id": "SUP-SIE-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-03-05",
+        "quantity": 4, "unit": "Turbines", "product_type": "Gas Turbine Blades",
+        "cost": 1200000, "currency": "USD",
+        "contract_penalty_terms": "High Priority Penalty: 50k USD flat",
+        "logistics": { "origin_port": "Berlin", "destination_port": "Houston", "estimated_transit_days": 20 },
+        "historical_performance": { "total_past_orders": 121, "on_time_rate": 0.94, "average_delay_days": 0.3 },
+        "evidence_vault": {
+        "supplier_claim": "Heavy transport permit delayed by German Federal Ministry.",
+        "third_party_verification": { "ministry_portal": "No permit application found for this VIN/Container ID." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-SIE-003",
+        "created_at": "2026-01-20T09:00:00Z",
+        "user_id": "auto-spec-03",
+        "company": "BuildRight Infra",
+        "supplier": { "name": "Siemens", "supplier_id": "SUP-SIE-001", "country": "Germany", "region": "Europe" },
+        "promised_delivery_date": "2026-03-15",
+        "quantity": 100, "unit": "Drives", "product_type": "Variable Frequency Drives",
+        "cost": 200000, "currency": "EUR",
+        "contract_penalty_terms": "Standard 2% per week",
+        "logistics": { "origin_port": "Chengdu", "destination_port": "Oslo", "estimated_transit_days": 25 },
+        "historical_performance": { "total_past_orders": 122, "on_time_rate": 0.93, "average_delay_days": 0.5 },
+        "evidence_vault": {
+        "supplier_claim": "Cybersecurity lockdown at Chengdu manufacturing plant.",
+        "third_party_verification": { "cyber_security_alert": "Maersk-like ransomware detected across Siemens Asia-Pacific network." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-INT-001",
+        "created_at": "2026-01-05T15:00:00Z",
+        "user_id": "semicon-lead",
+        "company": "DataCenter One",
+        "supplier": { "name": "Intel", "supplier_id": "SUP-INT-001", "country": "USA", "region": "Americas" },
+        "promised_delivery_date": "2026-03-30",
+        "quantity": 5000, "unit": "Chips", "product_type": "Xeon Processors",
+        "cost": 4500000, "currency": "USD",
+        "contract_penalty_terms": "0.1% of total per day",
+        "logistics": { "origin_port": "Chandler, AZ", "destination_port": "Dublin, IE", "estimated_transit_days": 5 },
+        "historical_performance": { "total_past_orders": 15, "on_time_rate": 0.40, "average_delay_days": 12.0 },
+        "evidence_vault": {
+        "supplier_claim": "Substrate shortage from Tier-2 supplier in Japan.",
+        "third_party_verification": { "japan_export_log": "Substrate shipments to Arizona increased by 15% this month." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-INT-002",
+        "created_at": "2026-01-08T15:00:00Z",
+        "user_id": "semicon-lead",
+        "company": "DataCenter One",
+        "supplier": { "name": "Intel", "supplier_id": "SUP-INT-001", "country": "USA", "region": "Americas" },
+        "promised_delivery_date": "2026-04-10",
+        "quantity": 2000, "unit": "Units", "product_type": "Arc GPUs",
+        "cost": 1200000, "currency": "USD",
+        "contract_penalty_terms": "Fixed 100k USD penalty",
+        "logistics": { "origin_port": "Hillsboro, OR", "destination_port": "Hsinchu, TW", "estimated_transit_days": 7 },
+        "historical_performance": { "total_past_orders": 16, "on_time_rate": 0.38, "average_delay_days": 13.5 },
+        "evidence_vault": {
+        "supplier_claim": "Power outage at Hillsboro Fab D1X.",
+        "third_party_verification": { "utility_provider_report": "Local grid stable. No outages reported in Hillsboro industrial park." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-INT-003",
+        "created_at": "2026-01-12T15:00:00Z",
+        "user_id": "semicon-lead",
+        "company": "DataCenter One",
+        "supplier": { "name": "Intel", "supplier_id": "SUP-INT-001", "country": "USA", "region": "Americas" },
+        "promised_delivery_date": "2026-04-25",
+        "quantity": 10000, "unit": "Units", "product_type": "Core Ultra",
+        "cost": 3000000, "currency": "USD",
+        "contract_penalty_terms": "Standard 5% week",
+        "logistics": { "origin_port": "Ireland Fab 34", "destination_port": "Singapore", "estimated_transit_days": 6 },
+        "historical_performance": { "total_past_orders": 17, "on_time_rate": 0.35, "average_delay_days": 15.0 },
+        "evidence_vault": {
+        "supplier_claim": "Yield issues on 18A process node.",
+        "historian_note": "Intel has used 'yield issues' as an excuse for 80% of its delays in 2025."
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-SAM-001",
+        "created_at": "2026-01-02T10:00:00Z",
+        "user_id": "mobile-div-01",
+        "company": "NextGen Phones",
+        "supplier": { "name": "Samsung", "supplier_id": "SUP-SAM-001", "country": "South Korea", "region": "Asia" },
+        "promised_delivery_date": "2026-03-01",
+        "quantity": 50000, "unit": "Screens", "product_type": "OLED Displays",
+        "cost": 6500000, "currency": "USD",
+        "contract_penalty_terms": "250k USD penalty for launch delay",
+        "logistics": { "origin_port": "Incheon", "destination_port": "Shenzhen", "estimated_transit_days": 4 },
+        "historical_performance": { "total_past_orders": 200, "on_time_rate": 0.90, "average_delay_days": 1.1 },
+        "evidence_vault": {
+        "supplier_claim": "Incheon Port closed due to extreme sea fog.",
+        "weather_data": { "noaa_report": "Visibility 500m. Port Authority confirmed 'Caution' status, but vessels still moving." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-SAM-002",
+        "created_at": "2026-01-05T10:00:00Z",
+        "user_id": "mobile-div-01",
+        "company": "NextGen Phones",
+        "supplier": { "name": "Samsung", "supplier_id": "SUP-SAM-001", "country": "South Korea", "region": "Asia" },
+        "promised_delivery_date": "2026-03-15",
+        "quantity": 100000, "unit": "Chips", "product_type": "NAND Flash",
+        "cost": 2000000, "currency": "USD",
+        "contract_penalty_terms": "1% per day",
+        "logistics": { "origin_port": "Pyeongtaek", "destination_port": "Hanoi", "estimated_transit_days": 5 },
+        "historical_performance": { "total_past_orders": 201, "on_time_rate": 0.89, "average_delay_days": 1.2 },
+        "evidence_vault": {
+        "supplier_claim": "Trucking strike in Pyeongtaek industrial complex.",
+        "third_party_verification": { "police_report": "Small protest (20 people). No roadblocks or trucking disruption." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-SAM-003",
+        "created_at": "2026-01-08T10:00:00Z",
+        "user_id": "mobile-div-01",
+        "company": "NextGen Phones",
+        "supplier": { "name": "Samsung", "supplier_id": "SUP-SAM-001", "country": "South Korea", "region": "Asia" },
+        "promised_delivery_date": "2026-03-25",
+        "quantity": 25000, "unit": "Units", "product_type": "LPDDR5X RAM",
+        "cost": 1500000, "currency": "USD",
+        "contract_penalty_terms": "2.5% per week",
+        "logistics": { "origin_port": "Suwon", "destination_port": "Chennai", "estimated_transit_days": 18 },
+        "historical_performance": { "total_past_orders": 202, "on_time_rate": 0.88, "average_delay_days": 1.4 },
+        "evidence_vault": {
+        "supplier_claim": "Sudden fire at suction system in Fab 15.",
+        "third_party_verification": { "fire_department_log": "Small bin fire extinguished in 5 minutes. No impact on production line." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-TSM-001",
+        "created_at": "2026-01-05T08:00:00Z",
+        "user_id": "chip-design-x",
+        "company": "Nvidia (Demo)",
+        "supplier": { "name": "TSMC", "supplier_id": "SUP-TSM-001", "country": "Taiwan", "region": "Asia" },
+        "promised_delivery_date": "2026-05-10",
+        "quantity": 1000, "unit": "Wafers", "product_type": "3nm AI Accelerators",
+        "cost": 25000000, "currency": "USD",
+        "contract_penalty_terms": "Strict: 1M USD per day late",
+        "logistics": { "origin_port": "Hsinchu", "destination_port": "Oakland, CA", "estimated_transit_days": 14 },
+        "historical_performance": { "total_past_orders": 500, "on_time_rate": 0.98, "average_delay_days": 0.1 },
+        "evidence_vault": {
+        "supplier_claim": "Earthquake disruption: Mandatory safety inspection of Lithography machines.",
+        "third_party_verification": { "usgs_report": "Magnitude 6.2 near Hsinchu. High-precision industries required to pause for 48h." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-TSM-002",
+        "created_at": "2026-01-10T08:00:00Z",
+        "user_id": "chip-design-x",
+        "company": "Nvidia (Demo)",
+        "supplier": { "name": "TSMC", "supplier_id": "SUP-TSM-001", "country": "Taiwan", "region": "Asia" },
+        "promised_delivery_date": "2026-05-25",
+        "quantity": 500, "unit": "Wafers", "product_type": "5nm GPUs",
+        "cost": 10000000, "currency": "USD",
+        "contract_penalty_terms": "0.5% per week",
+        "logistics": { "origin_port": "Kaohsiung", "destination_port": "Hamburg", "estimated_transit_days": 35 },
+        "historical_performance": { "total_past_orders": 501, "on_time_rate": 0.97, "average_delay_days": 0.2 },
+        "evidence_vault": {
+        "supplier_claim": "Drought in Taiwan: Water rationing for Fab 18.",
+        "third_party_verification": { "taiwan_water_corp": "Reservoir levels at 40%. Critical industries provided emergency tankers." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-TSM-003",
+        "created_at": "2026-01-15T08:00:00Z",
+        "user_id": "chip-design-x",
+        "company": "Nvidia (Demo)",
+        "supplier": { "name": "TSMC", "supplier_id": "SUP-TSM-001", "country": "Taiwan", "region": "Asia" },
+        "promised_delivery_date": "2026-06-05",
+        "quantity": 2000, "unit": "Wafers", "product_type": "7nm Automotive chips",
+        "cost": 8000000, "currency": "USD",
+        "contract_penalty_terms": "2% per month",
+        "logistics": { "origin_port": "Taichung", "destination_port": "Nagoya", "estimated_transit_days": 3 },
+        "historical_performance": { "total_past_orders": 502, "on_time_rate": 0.96, "average_delay_days": 0.3 },
+        "evidence_vault": {
+        "supplier_claim": "Power frequency instability on regional grid.",
+        "third_party_verification": { "taipower_log": "Brief voltage dip (0.5s). TSMC internal UPS systems should have handled it." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-ARC-001",
+        "created_at": "2026-01-02T09:00:00Z",
+        "user_id": "steel-buyer-04",
+        "company": "BridgeConstruct SA",
+        "supplier": { "name": "ArcelorMittal", "supplier_id": "SUP-ARC-001", "country": "Luxembourg", "region": "Europe" },
+        "promised_delivery_date": "2026-04-10",
+        "quantity": 5000, "unit": "Tons", "product_type": "Structural Steel",
+        "cost": 3500000, "currency": "USD",
+        "contract_penalty_terms": "100k USD per week",
+        "logistics": { "origin_port": "Ghent", "destination_port": "New York", "estimated_transit_days": 18 },
+        "historical_performance": { "total_past_orders": 80, "on_time_rate": 0.70, "average_delay_days": 6.5 },
+        "evidence_vault": {
+        "supplier_claim": "Blast furnace shutdown due to emission limit breach.",
+        "third_party_verification": { "epa_portal": "Inspection done. Furnace cleared for restart within 12 hours." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-ARC-002",
+        "created_at": "2026-01-05T09:00:00Z",
+        "user_id": "steel-buyer-04",
+        "company": "BridgeConstruct SA",
+        "supplier": { "name": "ArcelorMittal", "supplier_id": "SUP-ARC-001", "country": "Luxembourg", "region": "Europe" },
+        "promised_delivery_date": "2026-04-20",
+        "quantity": 2000, "unit": "Tons", "product_type": "Steel Rebars",
+        "cost": 1200000, "currency": "USD",
+        "contract_penalty_terms": "50k USD penalty",
+        "logistics": { "origin_port": "Dunkirk", "destination_port": "Casablanca", "estimated_transit_days": 8 },
+        "historical_performance": { "total_past_orders": 81, "on_time_rate": 0.68, "average_delay_days": 7.0 },
+        "evidence_vault": {
+        "supplier_claim": "Bulk carrier 'SeaGiant' delayed by engine fire.",
+        "third_party_verification": { "lloyds_list": "Engine trouble reported; vessel being towed to Lisbon for 2 weeks." }
+        }
+    },
+    {
+        "commitment_id": "CMT-2026-ARC-003",
+        "created_at": "2026-01-08T09:00:00Z",
+        "user_id": "steel-buyer-04",
+        "company": "BridgeConstruct SA",
+        "supplier": { "name": "ArcelorMittal", "supplier_id": "SUP-ARC-001", "country": "Luxembourg", "region": "Europe" },
+        "promised_delivery_date": "2026-04-30",
+        "quantity": 3000, "unit": "Tons", "product_type": "H-Beams",
+        "cost": 2100000, "currency": "USD",
+        "contract_penalty_terms": "1% per day",
+        "logistics": { "origin_port": "Fos-sur-Mer", "destination_port": "Abidjan", "estimated_transit_days": 15 },
+        "historical_performance": { "total_past_orders": 82, "on_time_rate": 0.65, "average_delay_days": 7.5 },
+        "evidence_vault": {
+        "supplier_claim": "Customs blockage due to new EU carbon border adjustment tax (CBAM).",
+        "third_party_verification": { "eu_customs_log": "Maersk (carrier) failed to pay port dues, not a CBAM issue." }
+        }
     }
-  },
-
-  {
-    "commitment_id": "CMT-2026-DHL-002",
-    "created_at": "2026-01-22T11:15:00Z",
-    "user_id": "demo-user-002",
-    "company": "ElectroParts India",
-    "supplier": {
-      "name": "DHL",
-      "supplier_id": "SUP-DHL-002",
-      "country": "Germany",
-      "region": "Europe"
-    },
-    "promised_delivery_date": "2026-02-15",
-    "quantity": 45,
-    "unit": "Pallets",
-    "product_type": "Consumer electronics accessories",
-    "cost": 98000,
-    "currency": "USD",
-    "contract_penalty_terms": "5% per day delay, max 30%",
-    "logistics": {
-      "origin_port": "Frankfurt Airport",
-      "destination_port": "Delhi IGI Airport",
-      "route": "Frankfurt → Dubai → Delhi",
-      "shipping_method": "Air Freight",
-      "estimated_transit_days": 6,
-      "intermediate_stops": ["Dubai Airport"]
-    },
-    "historical_performance": {
-      "total_past_orders": 40,
-      "on_time_deliveries": 32,
-      "on_time_rate": 0.80,
-      "average_delay_days": 1.6,
-      "last_delivery_date": "2026-01-05",
-      "last_delivery_status": "on-time"
-    }
-  },
-
-  {
-    "commitment_id": "CMT-2026-BOS-003",
-    "created_at": "2026-01-18T09:00:00Z",
-    "user_id": "demo-user-003",
-    "company": "AutoTech Systems",
-    "supplier": {
-      "name": "Bosch",
-      "supplier_id": "SUP-BOSCH-003",
-      "country": "Germany",
-      "region": "Europe"
-    },
-    "promised_delivery_date": "2026-04-05",
-    "quantity": 1200,
-    "unit": "Units",
-    "product_type": "Automotive sensors",
-    "cost": 310000,
-    "currency": "USD",
-    "contract_penalty_terms": "1.5% per week delay",
-    "logistics": {
-      "origin_port": "Hamburg Port",
-      "destination_port": "Chennai Port",
-      "route": "Hamburg → Suez → Chennai",
-      "shipping_method": "Sea Freight",
-      "estimated_transit_days": 26,
-      "intermediate_stops": ["Suez Canal"]
-    },
-    "historical_performance": {
-      "total_past_orders": 22,
-      "on_time_deliveries": 17,
-      "on_time_rate": 0.77,
-      "average_delay_days": 2.4,
-      "last_delivery_status": "on-time"
-    }
-  },
-
-  {
-    "commitment_id": "CMT-2026-SIE-004",
-    "created_at": "2026-01-19T10:10:00Z",
-    "user_id": "demo-user-004",
-    "company": "Smart Grid Solutions",
-    "supplier": {
-      "name": "Siemens",
-      "supplier_id": "SUP-SIEMENS-004",
-      "country": "Germany",
-      "region": "Europe"
-    },
-    "promised_delivery_date": "2026-03-28",
-    "quantity": 60,
-    "unit": "Control Units",
-    "product_type": "Industrial automation PLCs",
-    "cost": 540000,
-    "currency": "USD",
-    "contract_penalty_terms": "2% per week delay",
-    "logistics": {
-      "origin_port": "Rotterdam Port",
-      "destination_port": "Nhava Sheva Port",
-      "route": "Rotterdam → Jeddah → Mumbai",
-      "shipping_method": "Sea Freight",
-      "estimated_transit_days": 24,
-      "intermediate_stops": ["Jeddah Port"]
-    },
-    "historical_performance": {
-      "total_past_orders": 18,
-      "on_time_deliveries": 14,
-      "on_time_rate": 0.78,
-      "average_delay_days": 2.1,
-      "last_delivery_status": "on-time"
-    }
-  },
-
-  {
-    "commitment_id": "CMT-2026-INT-005",
-    "created_at": "2026-01-21T07:45:00Z",
-    "user_id": "demo-user-005",
-    "company": "Compute Systems Ltd",
-    "supplier": {
-      "name": "Intel",
-      "supplier_id": "SUP-INTEL-005",
-      "country": "USA",
-      "region": "North America"
-    },
-    "promised_delivery_date": "2026-02-20",
-    "quantity": 5000,
-    "unit": "Processors",
-    "product_type": "Server CPUs",
-    "cost": 1250000,
-    "currency": "USD",
-    "contract_penalty_terms": "No penalty, priority client",
-    "logistics": {
-      "origin_port": "Los Angeles Airport",
-      "destination_port": "Bangalore Airport",
-      "route": "Los Angeles → Singapore → Bangalore",
-      "shipping_method": "Air Freight",
-      "estimated_transit_days": 7,
-      "intermediate_stops": ["Singapore Airport"]
-    },
-    "historical_performance": {
-      "total_past_orders": 35,
-      "on_time_deliveries": 30,
-      "on_time_rate": 0.86,
-      "average_delay_days": 1.2,
-      "last_delivery_status": "on-time"
-    }
-  },
-
-  {
-    "commitment_id": "CMT-2026-SAM-006",
-    "created_at": "2026-01-23T12:00:00Z",
-    "user_id": "demo-user-006",
-    "company": "Mobile Devices Co",
-    "supplier": {
-      "name": "Samsung",
-      "supplier_id": "SUP-SAMSUNG-006",
-      "country": "South Korea",
-      "region": "Asia"
-    },
-    "promised_delivery_date": "2026-03-05",
-    "quantity": 8000,
-    "unit": "Displays",
-    "product_type": "OLED panels",
-    "cost": 960000,
-    "currency": "USD",
-    "contract_penalty_terms": "3% per week delay",
-    "logistics": {
-      "origin_port": "Busan Port",
-      "destination_port": "Chennai Port",
-      "route": "Busan → Singapore → Chennai",
-      "shipping_method": "Sea Freight",
-      "estimated_transit_days": 17,
-      "intermediate_stops": ["Singapore Port"]
-    },
-    "historical_performance": {
-      "total_past_orders": 28,
-      "on_time_deliveries": 21,
-      "on_time_rate": 0.75,
-      "average_delay_days": 3.2,
-      "last_delivery_status": "delayed"
-    }
-  },
-
-  {
-    "commitment_id": "CMT-2026-TSM-007",
-    "created_at": "2026-01-24T09:40:00Z",
-    "user_id": "demo-user-007",
-    "company": "AI Hardware Labs",
-    "supplier": {
-      "name": "TSMC",
-      "supplier_id": "SUP-TSMC-007",
-      "country": "Taiwan",
-      "region": "Asia"
-    },
-    "promised_delivery_date": "2026-04-15",
-    "quantity": 12000,
-    "unit": "Chips",
-    "product_type": "5nm AI accelerators",
-    "cost": 2200000,
-    "currency": "USD",
-    "contract_penalty_terms": "Strict NDA, no public penalties",
-    "logistics": {
-      "origin_port": "Kaohsiung Port",
-      "destination_port": "San Jose Airport",
-      "route": "Kaohsiung → Tokyo → San Jose",
-      "shipping_method": "Secure Air Freight",
-      "estimated_transit_days": 5,
-      "intermediate_stops": ["Tokyo Airport"]
-    },
-    "historical_performance": {
-      "total_past_orders": 16,
-      "on_time_deliveries": 14,
-      "on_time_rate": 0.88,
-      "average_delay_days": 0.9,
-      "last_delivery_status": "on-time"
-    }
-  },
-
-  {
-    "commitment_id": "CMT-2026-ARC-008",
-    "created_at": "2026-01-17T06:20:00Z",
-    "user_id": "demo-user-008",
-    "company": "InfraBuild Ltd",
-    "supplier": {
-      "name": "ArcelorMittal",
-      "supplier_id": "SUP-ARCELOR-008",
-      "country": "Luxembourg",
-      "region": "Europe"
-    },
-    "promised_delivery_date": "2026-05-01",
-    "quantity": 12000,
-    "unit": "Metric Tons",
-    "product_type": "Structural steel",
-    "cost": 780000,
-    "currency": "USD",
-    "contract_penalty_terms": "1% per week delay",
-    "logistics": {
-      "origin_port": "Antwerp Port",
-      "destination_port": "Mundra Port",
-      "route": "Antwerp → Suez → Mundra",
-      "shipping_method": "Bulk Carrier",
-      "estimated_transit_days": 32,
-      "intermediate_stops": ["Suez Canal"]
-    },
-    "historical_performance": {
-      "total_past_orders": 20,
-      "on_time_deliveries": 12,
-      "on_time_rate": 0.60,
-      "average_delay_days": 6.4,
-      "last_delivery_status": "delayed"
-    }
-  }
-]
+    ]
