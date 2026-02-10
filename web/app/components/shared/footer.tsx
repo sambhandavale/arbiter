@@ -43,7 +43,7 @@ const Footer = () => {
       <div className="mt-20 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-xs">
         <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-[#CCFF00]"></span>
-            <p>© {currentYear} ARBITER. Built for the Build and Grow AI Hackathon 2.0.</p>
+            <p>© {currentYear} ARBITER. Built by Caffeinated Developers.</p>
         </div>
         <div className="flex gap-6">
           <a href="#" className="hover:text-black transition-colors">Security Protocol</a>
